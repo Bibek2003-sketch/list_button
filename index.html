@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <p id="datetime"></p>
+        <button id="btn">click me to add a list</button>
+        <ul id="itemList"></ul>
+    </div>
+    <script>
+        
+        const addBtn = document.getElementById('btn');
+        const itemList = document.getElementById('itemList');
+        let count = 1;
+
+        //predefined colors to cycle through
+        const colors = ['red', 'green', 'blue', 'orange', 'purple', 'yellow', 'pink', 'brown', 'cyan', 'magenta', 'lime', 'teal'];
+        let colorIndex = 0;
+
+        //add new list on button click
+        addBtn.addEventListener('click', () => {
+            const li = document.createElement('li');
+            li.textContent = `Item ${count++}`;
+            itemList.appendChild(li);
+        });
+
+        // change color of text every 4 seconds
+        setInterval(() => {
+            const items = document.querySelectorAll('#itemList li');
+            items.forEach(item => {
+                item.style.color = colors[colorIndex];
+            });
+            colorIndex = (colorIndex + 1) % colors.length;  
+        }, 1000);
+
+        function updateDateTime() {
+            const now = new Date();
+            const formatted = now.toLocaleString();
+            document.getElementById('datetime').textContent = formatted;
+        }
+        //initial call
+        updateDateTime();
+        //update every second
+        setInterval(updateDateTime, 1000);
+    </script>
+</body>
+</html>
